@@ -183,7 +183,7 @@ export const mockSolicitacoes: Solicitacao[] = [
     tipoModelo: "Estatístico",
     objetivo: "Priorizar a cobrança de clientes em atraso conforme a chance de recuperação.",
     timeline: [
-      { data: "2026-08-05", descricao: "Solicitação submetida pelo solicitante.", anexos: ["Documentação técnica do modelo.pdf"] },
+      { data: "2026-08-05", descricao: "Solicitação submetida pelo solicitante.", anexos: ["Relatório de desenvolvimento do modelo.pdf", "score_cobranca.py", "Base de treino e teste.xlsx"] },
     ],
   },
   {
