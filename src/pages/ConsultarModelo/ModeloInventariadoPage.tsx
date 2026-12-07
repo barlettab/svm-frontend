@@ -29,7 +29,7 @@ const SITUACOES: SituacaoModeloInventario[] = ["Ativo", "Inativo", "Suspenso"];
 const ORIGENS = ["Teams", "E-mail", "Reunião", "Outro"];
 
 interface ModeloInventariadoPageProps {
-  /** Nº do inventário (INV-...). */
+  /** Nº do inventário (o mesmo da solicitação de origem). */
   numero: string;
   onVoltar: () => void;
 }
@@ -163,7 +163,7 @@ export function ModeloInventariadoPage({ numero, onVoltar }: ModeloInventariadoP
     <div className="mx-auto max-w-6xl">
       <PageHeader
         title={modelo.nomeModelo}
-        description={`Inventário ${modelo.numero}${solicitacao ? ` · Solicitação ${solicitacao.numero}` : ""}`}
+        description={`Solicitação ${modelo.numero}`}
         crumbs={crumbs}
         onBack={onVoltar}
         actions={headerActions}
@@ -280,7 +280,7 @@ export function ModeloInventariadoPage({ numero, onVoltar }: ModeloInventariadoP
         {/* ── Informações ─────────────────────────────────────────────────── */}
         <Panel title="Informações do modelo">
           <dl className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-            <Info label="Nº do inventário">{modelo.numero}</Info>
+            <Info label="Nº da solicitação">{modelo.numero}</Info>
             <Info label="Nome do modelo">{modelo.nomeModelo}</Info>
             <Info label="Situação do modelo">
               <StatusBadge status={modelo.situacao} />
@@ -293,7 +293,6 @@ export function ModeloInventariadoPage({ numero, onVoltar }: ModeloInventariadoP
             <Info label="Tipo de modelo">{modelo.tipoModelo}</Info>
             <Info label="Assunto">{modelo.assunto}</Info>
             <Info label="Público">{modelo.publico}</Info>
-            {solicitacao && <Info label="Nº da solicitação">{solicitacao.numero}</Info>}
             {solicitacao && <Info label="Solicitante">{solicitacao.solicitante}</Info>}
             {solicitacao && <Info label="Data da submissão">{formatDate(solicitacao.dataSubmissao)}</Info>}
             <Info label="Data do inventário">{formatDate(modelo.dataInventario)}</Info>

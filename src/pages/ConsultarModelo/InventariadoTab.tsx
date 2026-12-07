@@ -15,6 +15,7 @@ import { IndicatorPanel, type IndicatorGroup } from "../../components/ui/Indicat
 import { Table, type TableColumn } from "../../components/ui/Table";
 import { StatusBadge } from "../../components/ui/Badge";
 import { Icon } from "../../components/ui/Icon";
+import { Button } from "../../components/ui/Button";
 import type { ModeloInventariado } from "../../types";
 
 /** Linha da aba: um modelo do inventário (toda solicitação Validado entra no inventário). */
@@ -122,7 +123,7 @@ function matches(modelo: Linha, filters: Filters) {
 export function InventariadoTab({
   onAbrir,
 }: {
-  /** Abre a página do modelo inventariado (nº do inventário). */
+  /** Abre a página do modelo inventariado (mesmo nº da solicitação). */
   onAbrir: (numero: string) => void;
 }) {
   const { profile } = useProfile();
@@ -175,7 +176,7 @@ export function InventariadoTab({
       render: (row) => (
         <div>
           <div className="font-semibold text-ink">{row.nomeModelo}</div>
-          <div className="font-mono text-aux text-ink-2">{row.numero}</div>
+          <div className="font-mono text-aux text-ink-2">Nº {row.numero}</div>
         </div>
       ),
     },
@@ -200,14 +201,9 @@ export function InventariadoTab({
       header: "Ação",
       align: "right",
       render: (row) => (
-        <button
-          type="button"
-          onClick={() => onAbrir(row.numero)}
-          aria-label={`Visualizar ${row.nomeModelo}`}
-          className="inline-flex size-9 items-center justify-center rounded-svm text-primary hover:bg-info-bg"
-        >
-          <Icon name="eye" size={18} />
-        </button>
+        <Button variant="secondary" icon="eye" onClick={() => onAbrir(row.numero)} className="h-[34px] px-3">
+          Abrir
+        </Button>
       ),
     },
   ];
@@ -240,10 +236,10 @@ export function InventariadoTab({
       <FilterBar onSearch={handleSearch} onClear={handleClear}>
         <FilterTextField
           id="inv-filtro-numero"
-          label="Nº da solicitação ou do inventário"
+          label="Nº da solicitação"
           value={draft.numero}
           onChange={(value) => setDraft((f) => ({ ...f, numero: value }))}
-          placeholder="Ex.: INV-2026-001"
+          placeholder="Ex.: 101"
         />
         {visaoSolicitante ? (
           <ReadOnlyField label="Área gestora" value={currentSolicitante.areaGestora} />

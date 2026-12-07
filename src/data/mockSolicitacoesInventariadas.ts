@@ -61,7 +61,7 @@ export const mockSolicitacoesInventariadas: Solicitacao[] = mockInventario
         },
         {
           data: fim,
-          descricao: `Solicitação validada pelo gestor. Modelo incluído no inventário (${m.numero}).`,
+          descricao: `Solicitação validada pelo gestor. Modelo incluído no inventário.`,
           detalhe: "Situação: Ativo · Monitoramento 2ª Linha (GEVAM): Não",
           autor: GESTOR,
           tipo: "validada",

@@ -97,7 +97,7 @@ interface SolicitacoesContextValue {
   ) => void;
   /** Analista pede o aval do gestor. Não há anexo: o gestor lê os documentos já em Arquivos. */
   enviarParaGestor: (numero: string, dados: { autor: string }) => void;
-  /** Gestor finaliza: status Validado e o modelo entra no inventário (Ativo, não monitorado). Retorna o nº do inventário. */
+  /** Gestor finaliza: status Validado e o modelo entra no inventário (Ativo, não monitorado). Retorna o nº do inventário (o mesmo da solicitação). */
   validar: (numero: string, dados: { autor: string }) => string | undefined;
   /**
    * Analista ou gestor edita um modelo inventariado (numero = nº do inventário): situação,
@@ -386,7 +386,8 @@ export function SolicitacoesProvider({ children }: { children: ReactNode }) {
       const s = solicitacoes.find((x) => x.numero === numero);
       if (!s) return undefined;
       const data = hoje();
-      const numeroInventario = `INV-${data.slice(0, 4)}-${String(inventario.length + 1).padStart(3, "0")}`;
+      // O nº do inventário é o próprio nº da solicitação.
+      const numeroInventario = s.numero;
       const novo: ModeloInventariado = {
         numero: numeroInventario,
         numeroSolicitacao: s.numero,
@@ -414,7 +415,7 @@ export function SolicitacoesProvider({ children }: { children: ReactNode }) {
           ...x.timeline,
           {
             data,
-            descricao: `Solicitação validada pelo gestor. Modelo incluído no inventário (${numeroInventario}).`,
+            descricao: `Solicitação validada pelo gestor. Modelo incluído no inventário.`,
             detalhe: "Situação: Ativo · Monitoramento 2ª Linha (GEVAM): Não",
             autor,
             tipo: "validada",

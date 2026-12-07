@@ -227,8 +227,8 @@ export function EmAndamentoTab({ onAbrir }: EmAndamentoTabProps) {
           }
         >
           <p>
-            É preciso que o solicitante envie a complementação para dar continuidade à análise do especialista. Abra a
-            solicitação e use <b className="text-ink">Ações &gt; Responder complementação</b>.
+            Envie a complementação para dar continuidade à análise do especialista. Abra a solicitação e use{" "}
+            <b className="text-ink">Ações &gt; Responder complementação</b>.
           </p>
           <ul className="mt-2 flex flex-col gap-1">
             {pendentesComplementacao.map((s) => (
@@ -246,7 +246,7 @@ export function EmAndamentoTab({ onAbrir }: EmAndamentoTabProps) {
           label="Nº da solicitação"
           value={draft.numero}
           onChange={(value) => setDraft((f) => ({ ...f, numero: value }))}
-          placeholder="Ex.: REQ-2026-001"
+          placeholder="Ex.: 201"
         />
         <FilterSelectField
           id="filtro-status"

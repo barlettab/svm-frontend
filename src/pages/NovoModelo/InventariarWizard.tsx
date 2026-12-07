@@ -41,9 +41,9 @@ const DADOS_VAZIOS: InventariarDados = {
   objetivo: "",
 };
 
+/** Mesmo formato do nº da solicitação: só o número (3 dígitos). */
 function gerarCodigoInventario() {
-  const year = new Date().getFullYear();
-  return `INV-${year}-${String(Math.floor(Math.random() * 900) + 100)}`;
+  return String(Math.floor(Math.random() * 700) + 300);
 }
 
 /** Botões fora de um painel: sem a linha e o espaço do rodapé de formulário. */

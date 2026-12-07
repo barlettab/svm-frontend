@@ -114,7 +114,7 @@ Regra geral: cada botão **só aparece para quem pode usá-lo**. Quando a ação
 
 | Botão | Onde | Quem vê | O que faz |
 | --- | --- | --- | --- |
-| Abrir | Cada linha de Em andamento, Cancelado e Inventariado (nesta aba é o ícone de olho) | Todos | Em andamento e Cancelado: abre a solicitação em página própria. Inventariado: abre a página do modelo. Para o analista, abrir uma solicitação “Submetido” **assume** a solicitação (HA-02); nos demais casos só abre |
+| Abrir | Cada linha de Em andamento, Cancelado e Inventariado (o mesmo botão nas três abas) | Todos | Em andamento e Cancelado: abre a solicitação em página própria. Inventariado: abre a página do modelo. Para o analista, abrir uma solicitação “Submetido” **assume** a solicitação (HA-02); nos demais casos só abre |
 | Pesquisar / Limpar | Barra de filtros | Todos | Aplica os filtros / volta todos os filtros para “Todos” |
 
 **Dentro da solicitação**
@@ -203,7 +203,7 @@ flowchart TB
 - **Disponível quando:** sempre.
 - **O que acontece:**
   - Campos, nesta ordem, todos obrigatórios: Nome do modelo · Assunto, Tipo de modelo e Área gestora · Público · Objetivo (até 500 caracteres) · **Relatório de desenvolvimento do modelo** (anexo; **um arquivo PDF**, até 20 MB).
-  - Ao clicar em “Enviar”, a solicitação é criada com status **Submetido** e o sistema mostra o número gerado (REQ-AAAA-NNN).
+  - Ao clicar em “Enviar”, a solicitação é criada com status **Submetido** e o sistema mostra o número gerado (só o número, por exemplo 301).
 - **Não é possível:**
   - Enviar com campo vazio: aparece “Campo obrigatório” abaixo do campo.
   - Enviar sem o relatório: aparece “Anexe o relatório de desenvolvimento do modelo.”
@@ -224,7 +224,7 @@ flowchart TB
   - Status: Submetido, Em análise, Em complementação ou **Aguardando gestor** (o solicitante vê esse status como ele é).
   - Filtros: Nº da solicitação, **Status da solicitação** (novo), Área gestora (fixa na área dele), Nome do modelo, Assunto e Analista responsável.
   - **Status da solicitação** tem as opções Todos, Submetido, Em análise, Em complementação e Aguardando gestor (as mesmas da GEVAM).
-  - Quando há complementação pendente, um aviso no topo: “Existe(m) N solicitação(ões) que exige(m) complementação”, com o texto “É preciso que o solicitante envie a complementação para dar continuidade à análise do especialista. Abra a solicitação e use Ações > Responder complementação.” e o número e o nome de cada uma (sem link de ação).
+  - Quando há complementação pendente, um aviso no topo: “Existe(m) N solicitação(ões) que exige(m) complementação”, com o texto “Envie a complementação para dar continuidade à análise do especialista. Abra a solicitação e use Ações > Responder complementação.” e o número e o nome de cada uma (sem link de ação).
   - Colunas: Nº da solicitação, Nome do modelo, Assunto, Solicitante, Data da submissão, Analista responsável, Status e Ação. **Sem a coluna Área gestora**, que seria sempre a área dele.
   - Em cada linha: **só** o botão **Abrir**. Editar, Responder complementação e Cancelar ficam no botão **Ações**, dentro da solicitação.
 - **Não aparece para o solicitante:** os cards de contagem por status e as ações de analista e gestor (atribuir, editar com troca de solicitante, acrescentar documentação, pedir complementação, enviar ao gestor, finalizar validação).
@@ -304,7 +304,7 @@ flowchart TB
 - **Inventariado:** é **a mesma aba Inventariado da GEVAM, com o mesmo nome**, mas só com os modelos da área do solicitante e só leitura. Sem filtro nem coluna “Status”.
   - No topo: “Exibindo modelos inventariados da área [área]”; o filtro Área gestora fica fixo na área dele.
   - **Cards informativos** (sem clique), contando **só os modelos da área dele**: Modelos inventariados, Monitoramento 2ª Linha (GEVAM) (Monitorados, Não monitorados) e Situação do modelo (Ativos, Inativos, Suspensos), com quantidade, percentual e barra.
-  - Colunas: Modelo (nome e nº do inventário), Tipo de modelo, Assunto, Monitoramento 2ª Linha (GEVAM), Situação, Analista e Validado em. Filtros: Nº da solicitação ou do inventário, Nome do modelo, Assunto, Analista responsável, Monitoramento 2ª Linha (GEVAM) e Situação do modelo.
+  - Colunas: Modelo (nome e nº; o nº do inventário é o mesmo da solicitação), Tipo de modelo, Assunto, Monitoramento 2ª Linha (GEVAM), Situação, Analista e Validado em. Filtros: Nº da solicitação, Nome do modelo, Assunto, Analista responsável, Monitoramento 2ª Linha (GEVAM) e Situação do modelo.
   - **Abrir** leva à página do modelo, **só em modo leitura** (sem botões de ação). O caminho no topo mostra “Consultar modelos > Inventariado”.
 - **Cancelado:** a mesma lista do analista e do gestor (HG-06), mas **só com as canceladas da área do solicitante** (“Exibindo solicitações canceladas da área Financeiro”); o filtro Área gestora fica fixo na área dele. **Abrir** leva à página da solicitação cancelada (justificativa, informações, histórico e arquivos), sem o botão Ações.
 - **Não aparece para o solicitante:** botões de ação nas páginas abertas por essas abas (é tudo só leitura).
@@ -669,8 +669,8 @@ flowchart TB
 - **Onde:** botão **Finalizar validação** no topo da página da solicitação.
 - **Disponível quando:** status **Aguardando gestor**.
 - **O que acontece:** abre uma confirmação “Finalizar validação”, que mostra a Matriz de Risco do analista (Tier, nota e classificação). **Não há perguntas**: todo modelo validado entra no inventário.
-- Ao confirmar, o status vira **Validado**, a solicitação sai de Em andamento e a página mostra “Solicitação finalizada” (Resultado, Validado por, Nº do inventário).
-  - O modelo entra em Consultar modelo > Inventariado com número INV-AAAA-NNN, situação **Ativo** e **não monitorado**, levando os dados de Cálculo do Tier, Matriz de Risco e Informações do Modelo. O histórico registra “Solicitação validada pelo gestor. Modelo incluído no inventário (INV-…).”
+- Ao confirmar, o status vira **Validado**, a solicitação sai de Em andamento e a página mostra “Solicitação finalizada” (Resultado e Validado por).
+  - O modelo entra em Consultar modelo > Inventariado com o **mesmo número da solicitação** (não existe numeração separada de inventário), situação **Ativo** e **não monitorado**, levando os dados de Cálculo do Tier, Matriz de Risco e Informações do Modelo. O histórico registra “Solicitação validada pelo gestor. Modelo incluído no inventário.”
   - Situação e monitoramento são alterados depois, na página do modelo (HA-15).
 - **Cancelar**, na confirmação, fecha sem validar.
 
@@ -693,7 +693,7 @@ flowchart TB
 - **Onde:** Consultar modelo > **Inventariado** e **Cancelado**. O solicitante também tem as duas abas, com os mesmos nomes: só a área dele e só leitura (HS-07).
 - **Inventariado:** lista **todos os modelos validados** — toda solicitação Validado entra no inventário. Não há filtro nem coluna “Status”.
   - **Abrir** leva à página do modelo, onde o analista acrescenta documentação (HA-13) e analista e gestor editam o modelo (HA-15).
-  - A coluna “Inventariado em” virou **“Validado em”**; o filtro de número aceita o nº da solicitação ou do inventário.
+  - A coluna “Inventariado em” virou **“Validado em”**; o filtro de número é o nº da solicitação (o mesmo do inventário).
   - Cards **informativos** (sem clique): Modelos inventariados, Monitoramento 2ª Linha (GEVAM) (Monitorados, Não monitorados) e Situação do modelo (Ativos, Inativos, Suspensos), com quantidade, percentual e barra.
   - **Não existe “Resultado da validação”:** tudo o que está no inventário foi validado; o que não foi validado foi cancelado (resultado desfavorável = cancelamento). Por isso não há card, filtro nem coluna de resultado.
   - Filtros novos: “Monitoramento 2ª Linha (GEVAM)” (Todos, Monitorados, Não monitorados) e “Situação do modelo” (Todos, Ativos, Inativos, Suspensos). Os filtros em uso aparecem como etiquetas acima da tabela, removíveis pelo X.

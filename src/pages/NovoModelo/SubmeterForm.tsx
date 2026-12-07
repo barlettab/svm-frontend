@@ -32,9 +32,8 @@ const INITIAL_STATE: FormState = {
 };
 
 function generateRequestCode() {
-  const year = new Date().getFullYear();
-  const sequence = String(Math.floor(Math.random() * 900) + 100);
-  return `REQ-${year}-${sequence}`;
+  // Só o número (3 dígitos), sem prefixo. Começa em 300 para não colidir com os dados de exemplo.
+  return String(Math.floor(Math.random() * 700) + 300);
 }
 
 export function SubmeterForm() {

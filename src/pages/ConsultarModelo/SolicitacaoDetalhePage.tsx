@@ -376,11 +376,11 @@ export function SolicitacaoDetalhePage({ numero, acaoInicial, onVoltar }: Solici
   /** Toda solicitação validada entra no inventário: situação Ativo, não monitorado. */
   function confirmarValidacao() {
     if (!s) return;
-    const inv = validar(s.numero, { autor: usuario });
+    validar(s.numero, { autor: usuario });
     setAcao(null);
     setToast({
       message: "Solicitação validada.",
-      detail: `Modelo incluído no inventário (${inv}), Ativo e não monitorado.`,
+      detail: `Modelo incluído no inventário, Ativo e não monitorado.`,
     });
   }
 
@@ -651,7 +651,6 @@ export function SolicitacaoDetalhePage({ numero, acaoInicial, onVoltar }: Solici
               <Info label="Validado por">
                 {s.conclusao.gestor} · {formatDate(s.conclusao.data)}
               </Info>
-              <Info label="Nº do inventário">{s.conclusao.numeroInventario ?? VAZIO}</Info>
             </dl>
           </Panel>
         )}

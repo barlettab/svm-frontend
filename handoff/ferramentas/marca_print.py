@@ -47,6 +47,18 @@ class Marcador:
     def novo(self, x, y, texto):
         self.etiqueta(x, y, "NOVO: " + texto, VERDE)
 
+    def faixa_novo(self, textos):
+        """Acrescenta uma faixa branca embaixo do print com uma etiqueta verde (NOVO) por linha."""
+        h_linha = 46
+        extra = 16 + h_linha * len(textos)
+        novo = Image.new("RGB", (self.im.width, self.im.height + extra), "white")
+        novo.paste(self.im, (0, 0))
+        self.im = novo
+        self.d = ImageDraw.Draw(self.im)
+        y0 = (self.im.height - extra + 12) / K
+        for i, t in enumerate(textos):
+            self.etiqueta(8, y0 + i * h_linha / K, "NOVO: " + t, VERDE)
+
     def salvar(self, nome):
         self.im.save(os.path.join(IMG, nome), optimize=True)
         print(nome, self.im.size)
@@ -56,8 +68,7 @@ class Marcador:
 m = Marcador("00-hoje-novo-modelo-solicitacao.png")
 m.sai((205, 129, 362, 146), "abas Implantação e Metodologia e Monitoramento", onde=(367, 128))
 m.sai((164, 400, 1392, 576), "campo Observações", onde=(164, 377))
-m.muda((164, 585, 1390, 661), "vira “Relatório de desenvolvimento do modelo” · só 1 arquivo PDF", onde=(164, 663))
-m.sai((1304, 661, 1390, 682), "Incluir outro anexo", onde=(1080, 662))
+m.muda((164, 585, 1390, 661), "vira “Relatório de desenvolvimento do modelo” · só PDF, mínimo 1 arquivo", onde=(164, 663))
 m.sai((1294, 695, 1343, 719), "Cancelar", onde=(1150, 697))
 m.muda((1343, 695, 1390, 719), "vira Enviar", onde=(1300, 722))
 m.salvar("00-hoje-novo-modelo-solicitacao-marcado.png")
@@ -69,7 +80,7 @@ m.sai((466, 243, 769, 277), "Data da submissão (filtro)", onde=(470, 279))
 m.sai((160, 376, 335, 860), "coluna Detalhes (+)", onde=(160, 352))
 m.sai((828, 376, 988, 860), "Objetivo modelo", onde=(760, 352))
 m.sai((990, 376, 1140, 860), "Tipo modelo", onde=(990, 352))
-m.muda((1290, 376, 1395, 860), "olho → botão Abrir · clipe e lixeira saem (Responder e Cancelar ficam em Ações, dentro da solicitação)", onde=(560, 328))
+m.muda((1290, 376, 1395, 860), "olho → botão Abrir · clipe e lixeira saem (as ações ficam em Ações, dentro da solicitação)", onde=(560, 328))
 m.novo(560, 130, "aviso de complementação pendente no topo da lista")
 m.novo(560, 152, "filtro Analista responsável · colunas Solicitante, Data da submissão e Analista")
 m.salvar("00-hoje-em-andamento-marcado.png")
@@ -89,7 +100,8 @@ m.sai((715, 488, 778, 838), "Público", onde=(640, 444))
 m.sai((780, 488, 845, 838), "Tier", onde=(780, 466))
 m.sai((850, 488, 985, 838), "Resultado da validação", onde=(850, 444))
 m.muda((988, 488, 1085, 838), "→ “Monitoramento 2ª Linha (GEVAM)” · sem “Não se aplica”", onde=(900, 422))
-m.muda((150, 488, 445, 838), "nº da solicitação + nome → coluna “Modelo” (nome e nº do inventário)", onde=(150, 422))
+m.muda((150, 488, 445, 838), "nº da solicitação + nome → coluna “Modelo” (nome e nº)", onde=(150, 422))
+m.muda((1350, 488, 1398, 838), "olho → botão Abrir (página do modelo)", onde=(1180, 466))
 m.novo(560, 130, "filtros Monitoramento 2ª Linha (GEVAM) e Situação do modelo · coluna “Validado em”")
 m.salvar("00-hoje-inventariado-marcado.png")
 
@@ -100,3 +112,21 @@ m.muda((726, 305, 885, 330), "→ “Analista responsável”", onde=(700, 334))
 m.muda((1330, 305, 1395, 330), "botão Abrir → página da solicitação", onde=(1100, 334))
 m.novo(560, 130, "coluna “Cancelada por” (Analista, Gestor GEVAM ou Solicitante)")
 m.salvar("00-hoje-cancelado-marcado.png")
+
+# ── Visualizar solicitação (página da solicitação) ──────────────────────────────
+m = Marcador("00-hoje-visualizar-solicitacao.png")
+m.muda((148, 127, 1406, 240), "vira 3 blocos: Solicitação · Modelo · Análise GEVAM", onde=(420, 128))
+m.muda((990, 156, 1200, 168), "“Dependência” → “Área gestora”", onde=(1000, 170))
+m.sai((572, 194, 668, 207), "Nota de classificação", onde=(575, 209))
+m.muda((148, 258, 1406, 472), "vira “Arquivos”: todos os documentos (do solicitante e da GEVAM), ao lado do Histórico", onde=(420, 258))
+m.sai((148, 490, 1406, 584), "Informações Adicionais (para o solicitante)", onde=(560, 528))
+m.sai((148, 598, 1406, 677), "Implantação", onde=(640, 628))
+m.sai((148, 688, 1406, 782), "Metodologia de Monitoramento", onde=(560, 726))
+m.sai((148, 795, 1406, 851), "Arquivos Análise Gevam (os arquivos vão para a lista única “Arquivos”)", onde=(330, 815))
+m.faixa_novo([
+    "caminho no topo (Consultar modelos > Em andamento > nº) e botão Ações (Editar, Responder complementação, Cancelar)",
+    "quadro “O analista pediu uma complementação” no topo, quando a solicitação está Em complementação",
+    "bloco “Análise GEVAM”: analista responsável, data de atribuição, data de finalização, tempo de análise e gestor",
+    "“Histórico da solicitação”: cada ação com data, descrição, quem fez e anexos",
+])
+m.salvar("00-hoje-visualizar-solicitacao-marcado.png")

@@ -2,8 +2,8 @@ import type { ModeloInventariado } from "../types";
 
 export const mockInventario: ModeloInventariado[] = [
   {
-    numero: "INV-2026-001",
-    numeroSolicitacao: "REQ-2026-101",
+    numero: "101",
+    numeroSolicitacao: "101",
     nomeModelo: "Modelo Score de Crédito PF",
     tipoModelo: "Machine Learning",
     areaGestora: "Risco",
@@ -16,8 +16,8 @@ export const mockInventario: ModeloInventariado[] = [
     dataInventario: "2026-05-10",
   },
   {
-    numero: "INV-2026-002",
-    numeroSolicitacao: "REQ-2026-102",
+    numero: "102",
+    numeroSolicitacao: "102",
     nomeModelo: "Modelo Anti-Fraude Cartões",
     tipoModelo: "Estatístico",
     areaGestora: "Financeiro",
@@ -30,8 +30,8 @@ export const mockInventario: ModeloInventariado[] = [
     dataInventario: "2026-05-18",
   },
   {
-    numero: "INV-2026-003",
-    numeroSolicitacao: "REQ-2026-103",
+    numero: "103",
+    numeroSolicitacao: "103",
     nomeModelo: "Modelo Propensão a Compra",
     tipoModelo: "Inteligência Artificial",
     areaGestora: "Marketing",
@@ -44,8 +44,8 @@ export const mockInventario: ModeloInventariado[] = [
     dataInventario: "2026-05-22",
   },
   {
-    numero: "INV-2026-004",
-    numeroSolicitacao: "REQ-2026-104",
+    numero: "104",
+    numeroSolicitacao: "104",
     nomeModelo: "Modelo Previsão de Demanda",
     tipoModelo: "Estatístico",
     areaGestora: "Operações",
@@ -58,8 +58,8 @@ export const mockInventario: ModeloInventariado[] = [
     dataInventario: "2026-06-01",
   },
   {
-    numero: "INV-2026-005",
-    numeroSolicitacao: "REQ-2026-105",
+    numero: "105",
+    numeroSolicitacao: "105",
     nomeModelo: "Modelo Rotatividade de Pessoal",
     tipoModelo: "Machine Learning",
     areaGestora: "Recursos Humanos",
@@ -72,8 +72,8 @@ export const mockInventario: ModeloInventariado[] = [
     dataInventario: "2026-06-08",
   },
   {
-    numero: "INV-2026-006",
-    numeroSolicitacao: "REQ-2026-106",
+    numero: "106",
+    numeroSolicitacao: "106",
     nomeModelo: "Modelo Limite de Crédito PJ",
     tipoModelo: "Machine Learning",
     areaGestora: "Risco",
@@ -86,8 +86,8 @@ export const mockInventario: ModeloInventariado[] = [
     dataInventario: "2026-06-15",
   },
   {
-    numero: "INV-2026-007",
-    numeroSolicitacao: "REQ-2026-107",
+    numero: "107",
+    numeroSolicitacao: "107",
     nomeModelo: "Modelo Recomendação de Produtos",
     tipoModelo: "Inteligência Artificial",
     areaGestora: "Marketing",
@@ -100,8 +100,8 @@ export const mockInventario: ModeloInventariado[] = [
     dataInventario: "2026-06-20",
   },
   {
-    numero: "INV-2026-008",
-    numeroSolicitacao: "REQ-2026-108",
+    numero: "108",
+    numeroSolicitacao: "108",
     nomeModelo: "Modelo Score de Cobrança",
     tipoModelo: "Estatístico",
     areaGestora: "Financeiro",
@@ -114,8 +114,8 @@ export const mockInventario: ModeloInventariado[] = [
     dataInventario: "2026-06-27",
   },
   {
-    numero: "INV-2026-009",
-    numeroSolicitacao: "REQ-2026-109",
+    numero: "109",
+    numeroSolicitacao: "109",
     nomeModelo: "Modelo Detecção de Anomalias Operacionais",
     tipoModelo: "Machine Learning",
     areaGestora: "Operações",

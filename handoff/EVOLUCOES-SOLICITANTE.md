@@ -1,6 +1,8 @@
 # Evoluções do SVM — Fluxo do Solicitante (Sprint 42)
 
-Este documento mostra, tela por tela, o que muda para o **solicitante** no SVM. Para cada tela há o passo a passo do que o usuário faz, o que aparece, o que o sistema não deixa fazer (com a mensagem exata) e a imagem de **como deve ficar**. Quando já existe a tela no sistema atual, ela aparece antes, com um **X vermelho** no que sai, um **quadro laranja** no que muda e uma **etiqueta verde** no que é novo.
+Este documento mostra, tela por tela, o que muda para o **solicitante** no SVM. Para cada tela há o passo a passo do que o usuário faz, o que aparece, o que o sistema não deixa fazer (com a mensagem exata) e as imagens de **como a tela está hoje** e de **como deve ficar**, sempre da **página inteira**.
+
+Na imagem de hoje, um **X vermelho** marca o que sai, um **quadro laranja** o que muda e uma **etiqueta verde** o que é novo.
 
 As imagens de “como deve ficar” vêm do protótipo (repositório `svm-frontend`). Os nomes, dados e números das imagens são exemplos.
 
@@ -21,24 +23,24 @@ As imagens de “como deve ficar” vêm do protótipo (repositório `svm-fronte
 
 ## 1. Fluxo do solicitante
 
-Seta grossa = o que o solicitante faz · seta fina = o que a GEVAM faz.
+Só as ações do solicitante. As mudanças de status feitas pela GEVAM (analista e gestor) não aparecem aqui.
 
 ```mermaid
 flowchart TB
-    INI(["Envia a solicitação com o<br/>relatório de desenvolvimento (PDF)"]) ==> SUB["Submetido"]:::status
-    SUB ==>|"Edita os dados<br/>(pode trocar o relatório)"| SUB
-    SUB -->|"Analista assume<br/>ou gestor atribui"| ANA["Em análise"]:::status
-    ANA -->|"Analista pede complementação"| COMP["Em complementação"]:::status
-    COMP ==>|"Ações > Responder complementação"| ANA
-    ANA -->|"Analista envia ao gestor"| GES["Aguardando gestor"]:::status
-    GES -->|"Gestor finaliza a validação"| VAL(["Validado"]):::ok
-    VAL ==>|"Consulta na aba Inventariado<br/>(só leitura)"| CONS["Página do modelo"]
-    SUB ==>|"Cancela, com justificativa"| CAN(["Cancelado"]):::cancel
-    ANA ==> CAN
-    COMP ==> CAN
-    GES ==> CAN
-    CAN ==>|"Consulta na aba Cancelado<br/>(só leitura)"| CONSC["Página da solicitação cancelada"]
+    INI(["Envia a solicitação com o<br/>relatório de desenvolvimento (PDF)"]) --> SUB["Submetido"]:::status
+    SUB --> ED["Edita a solicitação<br/>(pode trocar o relatório)"]:::acao
+    ED --> SUB
+    COMP["Em complementação"]:::status --> RESP["Responde a complementação"]:::acao
+    RESP --> ANA["Em análise"]:::status
+    SUB --> CANC["Cancela, com justificativa"]:::acao
+    ANA --> CANC
+    COMP --> CANC
+    GES["Aguardando gestor"]:::status --> CANC
+    CANC --> CAN(["Cancelado"]):::cancel
+    CAN --> CONSC["Consulta na aba Cancelado<br/>(só leitura)"]:::acao
+    VAL(["Validado"]):::ok --> CONS["Consulta na aba Inventariado<br/>(só leitura)"]:::acao
     classDef status fill:#eaf1f8,stroke:#1f6cb0,stroke-width:2px,color:#1f4f7d
+    classDef acao fill:#ffffff,stroke:#333333,stroke-width:1px,color:#222222
     classDef ok fill:#edf4ec,stroke:#3d7f39,stroke-width:2px,color:#2f6a2c
     classDef cancel fill:#f2f2f2,stroke:#8a8a8a,stroke-width:2px,color:#4d4d4d
 ```
@@ -59,8 +61,8 @@ O que muda em relação à tela de hoje:
 
 1. **Saem as abas** “Implantação” e “Metodologia e Monitoramento”. Como sobra só a solicitação, a barra de abas some: o solicitante vê direto o formulário.
 2. **Sai o campo “Observações”** (o editor de texto inteiro).
-3. O campo **“Anexo” passa a se chamar “Relatório de desenvolvimento do modelo”** e aceita **um único arquivo, só PDF** (até 20 MB).
-4. **Sai o botão “Incluir outro anexo”.**
+3. O campo **“Anexo” passa a se chamar “Relatório de desenvolvimento do modelo”** e aceita **só PDF** (até 20 MB por arquivo). **É obrigatório anexar pelo menos 1 arquivo**, e pode ser mais de um.
+4. **O botão “Incluir outro anexo” continua**, para anexar mais arquivos do relatório.
 5. **Sai o botão “Cancelar”.**
 6. **O botão “Avançar” vira “Enviar”**: não há mais próximas abas; o envio acontece aqui.
 
@@ -68,7 +70,7 @@ O que muda em relação à tela de hoje:
 
 1. No menu lateral, clicar em **Novo modelo**.
 2. Preencher todos os campos (todos são obrigatórios), nesta ordem: Nome do modelo · Assunto · Tipo de modelo · Área gestora · Público · Objetivo (até 500 caracteres: um resumo curto e direto do uso do modelo, que precisa caber na ficha do modelo e nas listas).
-3. Em **Relatório de desenvolvimento do modelo**, arrastar o arquivo PDF para o quadro ou clicar em “selecione”. O nome do arquivo aparece no quadro, com um ícone de lixeira para trocar.
+3. Em **Relatório de desenvolvimento do modelo**, arrastar o arquivo PDF para o quadro ou clicar em “selecione”. O nome do arquivo aparece no quadro, com um ícone de lixeira para tirar. Se o relatório tiver mais de um arquivo, clicar em **Incluir outro anexo** para anexar os demais (todos em PDF).
 4. Clicar em **Enviar**.
 5. Aparece a janela “Solicitação enviada com sucesso.” com o **número da solicitação**. Clicar em **Fechar**.
 6. A solicitação passa a aparecer em Consultar modelo > Em andamento, com status **Submetido**.
@@ -76,8 +78,8 @@ O que muda em relação à tela de hoje:
 **O sistema não deixa**
 
 - Enviar com algum campo vazio: aparece “Campo obrigatório” em vermelho, embaixo de cada campo vazio.
-- Enviar sem o relatório: aparece “Anexe o relatório de desenvolvimento do modelo.”
-- Anexar arquivo que não seja PDF: o seletor de arquivos só oferece PDF; se a pessoa **arrastar** outro tipo de arquivo para o quadro, ao clicar em Enviar aparece “O relatório deve ser um arquivo PDF.”
+- Enviar sem nenhum arquivo do relatório: aparece “Anexe o relatório de desenvolvimento do modelo.”
+- Anexar arquivo que não seja PDF (vale para cada arquivo): o seletor de arquivos só oferece PDF; se a pessoa **arrastar** outro tipo de arquivo para o quadro, ao clicar em Enviar aparece “O relatório deve ser um arquivo PDF.”
 
 **Como deve ficar**
 
@@ -112,14 +114,14 @@ O que muda em relação à tela de hoje:
 1. **Filtros:** “Status” passa a se chamar **“Status da solicitação”**; **sai** o filtro “Data da submissão”; **entra** o filtro “Analista responsável”.
 2. **Colunas que saem:** Detalhes (o “+” que expandia a linha), Objetivo modelo e Tipo modelo.
 3. **Colunas que entram:** Solicitante, Data da submissão e Analista responsável.
-4. **Coluna Ação:** o ícone de olho vira o botão **Abrir**. **Saem** o clipe (complementar) e a lixeira (cancelar): responder e cancelar passam a ficar no botão **Ações**, dentro da solicitação.
+4. **Coluna Ação:** o ícone de olho vira o botão **Abrir**. **Saem** o clipe e a lixeira: tudo o que se faz com a solicitação (editar, responder complementação e cancelar) passa a ficar no botão **Ações**, dentro da solicitação.
 5. **Novo aviso no topo** quando existe solicitação esperando complementação do solicitante.
 
 **Passo a passo**
 
 1. No menu lateral, clicar em **Consultar modelo**. Abre a aba **Em andamento**.
 2. A lista mostra **só as solicitações da área do solicitante**. Acima da lista aparece “Exibindo solicitações da área [área]”.
-3. Se alguma solicitação está esperando resposta dele, aparece no topo um **aviso amarelo**: “Existe(m) N solicitação(ões) que exige(m) complementação”, com o texto “É preciso que o solicitante envie a complementação para dar continuidade à análise do especialista. Abra a solicitação e use Ações > Responder complementação.” e a lista com o número e o nome de cada uma.
+3. Se alguma solicitação está esperando resposta dele, aparece no topo um **aviso amarelo**: “Existe(m) N solicitação(ões) que exige(m) complementação”, com o texto “Envie a complementação para dar continuidade à análise do especialista. Abra a solicitação e use Ações > Responder complementação.” e a lista com o número e o nome de cada uma.
 4. Para filtrar, preencher os campos e clicar em **Pesquisar**. Para voltar ao normal, clicar em **Limpar**.
 5. Em cada linha há **só** o botão **Abrir**, que abre a solicitação (HS-03).
 
@@ -142,6 +144,20 @@ O que muda em relação à tela de hoje:
 
 > **Como** solicitante, **quero** abrir a solicitação, **para** ver o status, o histórico e todos os documentos.
 
+**Hoje × como deve ficar**
+
+![Figura 8 – Hoje: Visualizar solicitação. X vermelho = sai; quadro laranja = muda; verde = novo.](img/00-hoje-visualizar-solicitacao-marcado.png)
+
+*Figura 8 – Hoje: Visualizar solicitação. X vermelho = sai; quadro laranja = muda; verde = novo.*
+
+O que muda em relação à tela de hoje:
+
+1. **No topo entram** o caminho “Consultar modelos > Em andamento > [número]” e o botão **Ações** (Editar, Responder complementação e Cancelar, conforme o status).
+2. **“Informações da Solicitação”** passa a ter três blocos: *Solicitação*, *Modelo* e o novo *Análise GEVAM* (analista responsável, data de atribuição, data de finalização da análise, tempo de análise e gestor GEVAM). “Dependência” passa a se chamar **“Área gestora”**. **Sai** “Nota de classificação”.
+3. **“Arquivos da Solicitação” e “Arquivos Análise Gevam” viram uma lista só, “Arquivos”**, com todos os documentos (do solicitante e da GEVAM), ao lado do novo **“Histórico da solicitação”**.
+4. **Saem**, para o solicitante, os blocos **Informações Adicionais**, **Implantação** e **Metodologia de Monitoramento**.
+5. **Entra**, no topo, o quadro **“O analista pediu uma complementação”** quando a solicitação está Em complementação (HS-05).
+
 **Passo a passo**
 
 1. Em Consultar modelo > Em andamento, clicar em **Abrir** na linha da solicitação.
@@ -158,17 +174,17 @@ O que muda em relação à tela de hoje:
 - O solicitante **não** vê as abas de análise da GEVAM (Cálculo do Tier, Matriz de Risco e Informações do Modelo): a página dele não tem abas.
 - O botão **Ações** fica no canto superior direito (HS-04, HS-05 e HS-06).
 
-![Figura 8 – Página da solicitação vista pelo solicitante: Informações da solicitação (sem abas de análise).](img/33-solicitante-detalhe.png)
+**Como deve ficar**
 
-*Figura 8 – Página da solicitação vista pelo solicitante: Informações da solicitação (sem abas de análise).*
+![Figura 9 – Como deve ficar: página inteira da solicitação vista pelo solicitante (Informações da solicitação, Histórico e Arquivos).](img/33-solicitante-detalhe.png)
 
-![Figura 9 – Mais abaixo na mesma página: Histórico da solicitação e Arquivos.](img/33b-solicitante-historico.png)
-
-*Figura 9 – Mais abaixo na mesma página: Histórico da solicitação e Arquivos.*
+*Figura 9 – Como deve ficar: página inteira da solicitação vista pelo solicitante (Informações da solicitação, Histórico e Arquivos).*
 
 ### HS-04. Editar a solicitação
 
 > **Como** solicitante, **quero** corrigir os dados que enviei, **para** não precisar cancelar e abrir outra solicitação por causa de um erro.
+
+**Hoje:** não existe. Se o solicitante errava algum dado, a única saída era **cancelar** a solicitação (lixeira na lista, Figura 6) e abrir outra. **Editar solicitação é uma funcionalidade nova.**
 
 **Só vale enquanto o status é Submetido** (nenhum analista pegou a solicitação ainda). Nos outros status o item **“Editar solicitação” não aparece** no menu Ações (some; não fica cinza).
 
@@ -177,19 +193,21 @@ O que muda em relação à tela de hoje:
 1. Abrir a solicitação (HS-03).
 2. Clicar em **Ações** (canto superior direito) > **Editar solicitação**.
 3. Abre o formulário “Editar solicitação” com os mesmos campos do envio, já preenchidos. Corrigir o que precisar.
-4. Se quiser trocar o relatório, usar o campo **Substituir relatório de desenvolvimento (opcional)** (só PDF). Embaixo aparece o nome do relatório atual.
+4. Se quiser trocar o relatório, usar o campo **Substituir relatório de desenvolvimento (opcional)** (só PDF; pode ser mais de um arquivo). Embaixo aparece o nome dos arquivos atuais.
 5. Clicar em **Salvar alterações**. Para desistir, clicar em **Cancelar** (nada é gravado).
 
 **O que acontece**
 
 - Os dados são gravados e o histórico registra **um único registro**: “Solicitação editada pelo solicitante.” Não se detalha o que foi alterado.
-- Se trocou o relatório: o arquivo novo **substitui** o antigo, e o **antigo é apagado** (sai do histórico e da lista de Arquivos). O arquivo novo fica anexado a esse mesmo registro.
+- Se trocou o relatório: os arquivos novos **substituem** os antigos, e os **antigos são apagados** (saem do histórico e da lista de Arquivos). Os arquivos novos ficam anexados a esse mesmo registro. Como a troca sempre põe arquivo novo no lugar, a solicitação nunca fica sem relatório.
 
 **O sistema não deixa**
 
 - Salvar com campo vazio: “Campo obrigatório”.
 - Trocar o relatório por um arquivo que não seja PDF: “O relatório deve ser um arquivo PDF.”
 - Editar depois que um analista pegou a solicitação: o item “Editar solicitação” não aparece mais no menu.
+
+**Como deve ficar**
 
 ![Figura 10 – Menu Ações em uma solicitação Submetido: Editar solicitação e Cancelar solicitação.](img/02-solicitante-acoes.png)
 
@@ -208,6 +226,8 @@ O que muda em relação à tela de hoje:
 > **Como** solicitante, **quero** ver o que a GEVAM pediu e enviar o que falta, **para** que a análise continue.
 
 **Só vale quando o status é Em complementação.** Não há botão na lista: a resposta fica no menu **Ações**, dentro da solicitação.
+
+**Hoje:** não existe: o solicitante não tinha como responder a complementação pelo sistema. **Responder complementação é uma funcionalidade nova.**
 
 **Passo a passo**
 
@@ -228,6 +248,8 @@ O que muda em relação à tela de hoje:
 
 - Enviar sem anexo: aparece “Anexe o documento solicitado pelo analista para enviar a complementação.”
 
+**Como deve ficar**
+
 ![Figura 13 – Solicitação aberta: o pedido da GEVAM e a orientação para responder pelo menu Ações.](img/19a-solicitante-pedido.png)
 
 *Figura 13 – Solicitação aberta: o pedido da GEVAM e a orientação para responder pelo menu Ações.*
@@ -246,6 +268,8 @@ O que muda em relação à tela de hoje:
 
 **Vale enquanto a solicitação estiver em andamento:** Submetido, Em análise, Em complementação ou Aguardando gestor.
 
+**Hoje:** o cancelamento é feito pelo ícone de **lixeira** na linha da lista Em andamento (ver a coluna Ação na Figura 6). Esse ícone sai: cancelar passa a ficar em **Ações**, dentro da solicitação.
+
 **Passo a passo**
 
 1. Abrir a solicitação (HS-03).
@@ -263,6 +287,8 @@ O que muda em relação à tela de hoje:
 
 - Cancelar sem justificativa: aparece “Informe o motivo do cancelamento.”
 - Desfazer o cancelamento.
+
+**Como deve ficar**
 
 ![Figura 16 – Passo 2: Ações > Cancelar solicitação.](img/16a-solicitante-acoes-cancelar.png)
 
@@ -294,8 +320,9 @@ O que muda em relação à tela de hoje:
 2. **Quadros do topo:** os 7 quadros viram 3. “Total de inventariados” vira **“Modelos inventariados”**; **saem** “Total de validados” e “Total de não validados” (tudo o que está aqui foi validado); “Total de monitorados” vira o quadro **“Monitoramento 2ª Linha (GEVAM)”** (Monitorados e Não monitorados); os três totais de situação viram o quadro **“Situação do modelo”** (Ativos, Inativos e Suspensos).
 3. **Filtros:** **saem** “Status” e “Data da submissão”; **entram** “Monitoramento 2ª Linha (GEVAM)” e “Situação do modelo”.
 4. **Colunas que saem:** Área gestora, Público, Tier e Resultado da validação.
-5. **Colunas que mudam:** Número da solicitação e Nome do modelo viram uma coluna só, **“Modelo”** (nome e nº do inventário); “Monitoramento” vira **“Monitoramento 2ª Linha (GEVAM)”** e deixa de existir “Não se aplica”.
+5. **Colunas que mudam:** Número da solicitação e Nome do modelo viram uma coluna só, **“Modelo”** (nome e número; o nº do inventário é o mesmo nº da solicitação); “Monitoramento” vira **“Monitoramento 2ª Linha (GEVAM)”** e deixa de existir “Não se aplica”.
 6. **Coluna que entra:** “Validado em”.
+7. **Coluna Ação:** o ícone de olho vira o botão **Abrir**, igual ao das abas Em andamento e Cancelado, e passa a abrir a **página do modelo** (tela nova), e não mais o Visualizar solicitação.
 
 **Aba Inventariado — passo a passo**
 
@@ -305,9 +332,11 @@ O que muda em relação à tela de hoje:
    1. **Modelos inventariados** (total);
    2. **Monitoramento 2ª Linha (GEVAM)**: Monitorados e Não monitorados;
    3. **Situação do modelo**: Ativos, Inativos e Suspensos.
-4. Filtros: Nº da solicitação ou do inventário · Área gestora (fixa) · Nome do modelo · Assunto · Analista responsável · Monitoramento 2ª Linha (GEVAM) · Situação do modelo. Clicar em **Pesquisar** ou **Limpar**.
-5. Colunas: Modelo (nome e nº do inventário) · Tipo de modelo · Assunto · Monitoramento 2ª Linha (GEVAM) · Situação · Analista · Validado em · Ação.
-6. Clicar no **ícone de olho** abre a **página do modelo**, só para leitura: informações do modelo, Informações Adicionais, Informações do Modelo, histórico e arquivos.
+4. Filtros: Nº da solicitação · Área gestora (fixa) · Nome do modelo · Assunto · Analista responsável · Monitoramento 2ª Linha (GEVAM) · Situação do modelo. Clicar em **Pesquisar** ou **Limpar**.
+5. Colunas: Modelo (nome e nº da solicitação) · Tipo de modelo · Assunto · Monitoramento 2ª Linha (GEVAM) · Situação · Analista · Validado em · Ação.
+6. Clicar em **Abrir** abre a **página do modelo**, só para leitura: informações do modelo, Informações Adicionais, Informações do Modelo, histórico e arquivos.
+
+**Página do modelo — hoje:** não existe. O olho da aba Inventariado abre a mesma tela **Visualizar solicitação** (Figura 8). **A página do modelo é uma tela nova.**
 
 **Como deve ficar — aba Inventariado**
 
@@ -381,8 +410,7 @@ O botão **Ações** fica no canto superior direito da página da solicitação.
 | Enviar | Novo modelo, fim do formulário | Confere os campos e cria a solicitação com status Submetido (HS-01) |
 | Fechar | Janela “Solicitação enviada com sucesso.” | Fecha a janela |
 | Pesquisar / Limpar | Barra de filtros das abas | Aplica os filtros / volta todos para o padrão |
-| Abrir | Cada linha de Em andamento e Cancelado (é o único botão da linha) | Abre a página da solicitação (HS-03) |
-| Ícone de olho | Cada linha da aba Inventariado | Abre a página do modelo (HS-07) |
+| Abrir | Cada linha de Em andamento, Cancelado e Inventariado (é o único botão da linha) | Em andamento e Cancelado: abre a página da solicitação (HS-03). Inventariado: abre a página do modelo (HS-07) |
 | Ações | Canto superior direito da página da solicitação | Abre o menu da tabela 3.2 |
 | Salvar alterações / Cancelar | Formulário Editar solicitação | Grava a edição / fecha sem gravar (HS-04) |
 | Enviar complementação / Cancelar | Formulário de resposta (Ações > Responder complementação) | Envia o anexo e a observação e volta para Em análise / fecha sem enviar (HS-05) |
@@ -394,12 +422,12 @@ O botão **Ações** fica no canto superior direito da página da solicitação.
 | Quando | Mensagem |
 | --- | --- |
 | Enviar ou salvar com campo vazio | Campo obrigatório |
-| Enviar sem o relatório | Anexe o relatório de desenvolvimento do modelo. |
+| Enviar sem nenhum arquivo do relatório | Anexe o relatório de desenvolvimento do modelo. |
 | Relatório que não é PDF (no envio ou na edição) | O relatório deve ser um arquivo PDF. |
 | Envio concluído | Solicitação enviada com sucesso. (com o número da solicitação) |
 | Enviar complementação sem anexo | Anexe o documento solicitado pelo analista para enviar a complementação. |
 | Cancelar sem justificativa | Informe o motivo do cancelamento. |
-| Há complementação pendente (topo de Em andamento) | Existe(m) N solicitação(ões) que exige(m) complementação · É preciso que o solicitante envie a complementação para dar continuidade à análise do especialista. Abra a solicitação e use Ações > Responder complementação. |
+| Há complementação pendente (topo de Em andamento) | Existe(m) N solicitação(ões) que exige(m) complementação · Envie a complementação para dar continuidade à análise do especialista. Abra a solicitação e use Ações > Responder complementação. |
 
 ### 3.5. De-para dos status (dados que já existem no sistema)
 
